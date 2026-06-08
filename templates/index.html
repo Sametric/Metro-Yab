@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مترو یاب</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #0078d4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005fa3;
+        }
+
+        .result, .error {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .result {
+            background: #e8f5e9;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #b00020;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>مترو یاب</h1>
+
+        <form method="POST">
+            <label for="start_station">ایستگاه مبدا</label>
+            <select name="start_station" id="start_station" required>
+                <option value="">انتخاب کنید</option>
+                {% for station in stations %}
+                <option value="{{ station[0] }}">{{ station[1] }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="end_station">ایستگاه مقصد</label>
+            <select name="end_station" id="end_station" required>
+                <option value="">انتخاب کنید</option>
+                {% for station in stations %}
+                <option value="{{ station[0] }}">{{ station[1] }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">محاسبه مسیر</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+            <div class="result">
+                <p><strong>مسیر سریع:</strong> {{ result.path_names | join(" -> ") }}</p>
+                <p><strong>تعداد ایستگاه‌ها:</strong> {{ result.stations_count }}</p>
+                <p><strong>زمان کل:</strong> {{ result.total_time }} دقیقه</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
